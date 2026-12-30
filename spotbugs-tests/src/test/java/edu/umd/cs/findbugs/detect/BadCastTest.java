@@ -47,6 +47,17 @@ class BadCastTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void testCastOfIterable() {
+        performAnalysis("IterableCast.class");
+
+        assertBugTypeCount("BC_BAD_CAST_TO_ABSTRACT_COLLECTION", 2);
+        assertBugInMethod("BC_BAD_CAST_TO_ABSTRACT_COLLECTION", "IterableCast", "toCollection");
+        assertBugInMethod("BC_BAD_CAST_TO_ABSTRACT_COLLECTION", "IterableCast", "toList");
+        assertBugInMethod("BC_UNCONFIRMED_CAST", "IterableCast", "toConcreteClass");
+        assertNoBugInMethod("BC_BAD_CAST_TO_ABSTRACT_COLLECTION", "IterableCast", "checked");
+    }
+
+    @Test
     void testIDiv() {
         performAnalysis("IDiv.class");
 

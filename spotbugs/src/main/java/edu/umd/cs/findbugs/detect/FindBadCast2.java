@@ -80,7 +80,7 @@ public class FindBadCast2 implements Detector {
     public FindBadCast2(BugReporter bugReporter) {
         this.bugReporter = bugReporter;
         veryAbstractCollectionClasses.add("java.util.Collection");
-        veryAbstractCollectionClasses.add("java.util.Iterable");
+        veryAbstractCollectionClasses.add("java.lang.Iterable");
         abstractCollectionClasses.add("java.util.Collection");
         abstractCollectionClasses.add("java.util.List");
         abstractCollectionClasses.add("java.util.Set");

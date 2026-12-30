@@ -7854,11 +7854,11 @@ false if <code>o</code> is not the same type as <code>this</code>.
   </BugPattern>
   <BugPattern type="BC_BAD_CAST_TO_ABSTRACT_COLLECTION">
     <ShortDescription>Questionable cast to abstract collection</ShortDescription>
-    <LongDescription>Questionable cast from Collection to abstract class {3} in {1}</LongDescription>
+    <LongDescription>Questionable cast from {2} to abstract class {3} in {1}</LongDescription>
     <Details>
 <![CDATA[
 <p>
-This code casts a Collection to an abstract collection
+This code casts a Collection or an Iterable to an abstract collection
 (such as <code>List</code>, <code>Set</code>, or <code>Map</code>).
 Ensure that you are guaranteed that the object is of the type
 you are casting to. If all you need is to be able
