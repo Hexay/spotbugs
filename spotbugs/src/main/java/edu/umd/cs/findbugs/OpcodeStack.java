@@ -2628,8 +2628,8 @@ public class OpcodeStack {
                 return;
             }
         } else if (seen == Const.INVOKEINTERFACE && "getParameter".equals(method)
-                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "javax/servlet/http/ServletRequest".equals(clsName)
-                        || "jakarta/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/http/ServletRequest".equals(clsName))) {
+                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "javax/servlet/ServletRequest".equals(clsName)
+                        || "jakarta/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/ServletRequest".equals(clsName))) {
             Item requestParameter = pop();
             pop();
             Item result = new Item("Ljava/lang/String;");
@@ -2645,8 +2645,7 @@ public class OpcodeStack {
             push(result);
             return;
         } else if (seen == Const.INVOKEINTERFACE && "getQueryString".equals(method)
-                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "javax/servlet/http/ServletRequest".equals(clsName)
-                        || "jakarta/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/http/ServletRequest".equals(clsName))) {
+                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/http/HttpServletRequest".equals(clsName))) {
             pop();
             Item result = new Item("Ljava/lang/String;");
             result.setServletParameterTainted();
@@ -2655,8 +2654,7 @@ public class OpcodeStack {
             push(result);
             return;
         } else if (seen == Const.INVOKEINTERFACE && "getHeader".equals(method)
-                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "javax/servlet/http/ServletRequest".equals(clsName)
-                        || "jakarta/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/http/ServletRequest".equals(clsName))) {
+                && ("javax/servlet/http/HttpServletRequest".equals(clsName) || "jakarta/servlet/http/HttpServletRequest".equals(clsName))) {
             /* Item requestParameter = */pop();
             pop();
             Item result = new Item("Ljava/lang/String;");
