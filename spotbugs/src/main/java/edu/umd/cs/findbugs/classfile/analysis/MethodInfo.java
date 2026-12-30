@@ -129,13 +129,13 @@ public class MethodInfo extends MethodDescriptor implements XMethod {
 
         public void setVariableHasName(int p) {
             if (p < 64) {
-                variableHasName |= 1 << p;
+                variableHasName |= 1L << p;
             }
         }
 
         public void setVariableIsSynthetic(int p) {
             if (p < 64) {
-                variableIsSynthetic |= 1 << p;
+                variableIsSynthetic |= 1L << p;
             }
         }
 
@@ -370,7 +370,7 @@ public class MethodInfo extends MethodDescriptor implements XMethod {
         if (param >= 64) {
             return false;
         }
-        return (variableIsSynthetic & (1 << param)) != 0;
+        return (variableIsSynthetic & (1L << param)) != 0;
     }
 
     public int getMethodCallCount() {

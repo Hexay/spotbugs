@@ -862,7 +862,7 @@ public class TypeQualifierApplications {
                 }
                 // Check for default (outer scope) annotation
                 if (tqa == null) {
-                    if (xmethod.isVariableSynthetic((xmethod.isStatic() ? 0 : 1) + parameter)) {
+                    if (xmethod.isVariableSynthetic(getParameterSlot(xmethod, parameter))) {
                         if (DEBUG) {
                             System.out.print("  (3) Skipping default for synthetic parameter");
                         }
@@ -899,6 +899,18 @@ public class TypeQualifierApplications {
 
         // Return cached answer
         return result;
+    }
+
+    /**
+     * Get the local variable slot of a method parameter: long and double parameters take two slots.
+     */
+    private static int getParameterSlot(XMethod xmethod, int parameter) {
+        int slot = xmethod.isStatic() ? 0 : 1;
+        Type[] parameterTypes = Type.getArgumentTypes(xmethod.getSignature());
+        for (int i = 0; i < parameter; i++) {
+            slot += parameterTypes[i].getSize();
+        }
+        return slot;
     }
 
     /**

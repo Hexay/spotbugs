@@ -196,8 +196,13 @@ public interface XMethod extends ClassMember, AnnotatedObject, ComparableMethod 
      */
     public void addParameterAnnotation(int param, AnnotationValue annotationValue);
 
-    /** Is the variable synthetic? */
-    public boolean isVariableSynthetic(int param);
+    /**
+     * Is the variable synthetic?
+     *
+     * @param slot
+     *            local variable slot, which is not the parameter index: long and double take two slots
+     */
+    public boolean isVariableSynthetic(int slot);
 
     /**
      * Destructively add an annotation. We do this for "built-in" annotations
