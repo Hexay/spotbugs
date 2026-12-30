@@ -607,6 +607,7 @@ public class FindUselessObjects implements Detector {
                             case GETFIELD:
                             case AALOAD:
                             case DALOAD:
+                            case FALOAD:
                             case BALOAD:
                             case CALOAD:
                             case LALOAD:
@@ -616,6 +617,7 @@ public class FindUselessObjects implements Detector {
                                 break;
                             case AASTORE:
                             case DASTORE:
+                            case FASTORE:
                             case BASTORE:
                             case CASTORE:
                             case LASTORE:
